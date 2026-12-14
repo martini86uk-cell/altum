@@ -9,10 +9,11 @@ if (!TEXT[lang]) lang = 'es';
 // static links
 $$('.logo').forEach(i => i.src = SITE.logo);
 $('#logofull').src = SITE.logoFull;
-$$('.wa').forEach(a => a.href = 'https://wa.me/' + SITE.whatsapp);
 $$('.wan').forEach(a => a.textContent = SITE.phone);
 $$('.fb').forEach(a => a.href = SITE.facebook);
-$$('.tel').forEach(a => { a.href = 'tel:+' + SITE.whatsapp; a.textContent = SITE.phone; });
+$$('.tel').forEach(a => a.href = 'tel:+' + SITE.whatsapp);
+$$('.num').forEach(a => a.textContent = SITE.phone);
+$$('.sms').forEach(a => a.href = 'sms:+' + SITE.whatsapp);
 $$('.addr').forEach(a => a.textContent = SITE.address);
 $$('.map').forEach(a => a.href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(SITE.address));
 $('#yr').textContent = new Date().getFullYear();
@@ -22,6 +23,7 @@ const img = (a, n, thumb) => `img/${a.slug}/${thumb ? 'thumb/' : ''}${pad(n)}.jp
 function render() {
   const T = TEXT[lang];
   document.documentElement.lang = lang;
+  $$('.wa').forEach(a => a.href = 'https://wa.me/' + SITE.whatsapp + '?text=' + encodeURIComponent(T.wa_msg));
   $$('[data-t]').forEach(e => { const v = T[e.dataset.t]; if (v != null) e.textContent = v; });
   $$('.lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.l === lang));
   $('#svc').innerHTML = T.svc.map(([h, s]) => `<li>${esc(h)}<small>${esc(s)}</small></li>`).join('');
