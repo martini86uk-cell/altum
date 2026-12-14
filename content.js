@@ -15,6 +15,11 @@ const SITE = {
 };
 
 const ALBUMS = [
+  { slug: "malka-darvena-kashta", count: 15, cover: 15,
+    name: { es: "Pequeña casa de madera", en: "Small wooden house", bg: "Малка дървена къща" },
+    text: { es: "Pequeña casa de madera en terreno de piedra: cimientos, suelo, estructura y techo.",
+            en: "Small wooden house on rocky ground: foundations, floor, frame and roof.",
+            bg: "Малка дървена къща на каменист терен: основи, под, конструкция и покрив." } },
   { slug: "voden-rezervoar", count: 28, cover: 10,
     name: { es: "Depósito de agua", en: "Water tank", bg: "Воден резервоар" },
     text: { es: "Armadura, encofrado, hormigonado y muros de un depósito de agua.",

@@ -27,7 +27,7 @@ function render() {
   $$('[data-t]').forEach(e => { const v = T[e.dataset.t]; if (v != null) e.textContent = v; });
   $$('.lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.l === lang));
   $('#svc').innerHTML = T.svc.map(([h, s]) => `<li>${esc(h)}<small>${esc(s)}</small></li>`).join('');
-  $('#strip').innerHTML = ALBUMS.map(a => `<a href="#p-${a.slug}" aria-label="${esc(a.name[lang])}"><img src="${img(a, a.cover, 1)}" alt="" loading="lazy"></a>`).join('');
+  $('#strip').innerHTML = ALBUMS.slice(0, 6).map(a => `<a href="#p-${a.slug}" aria-label="${esc(a.name[lang])}"><img src="${img(a, a.cover, 1)}" alt="" loading="lazy"></a>`).join('');
   $('#albums').innerHTML = ALBUMS.map(a => `<a href="#p-${a.slug}"><img src="${img(a, a.cover, 1)}" alt="" loading="lazy"><div><b>${esc(a.name[lang])}</b><small>${a.count} ${esc(T.photos)}</small></div></a>`).join('');
   route();
 }
