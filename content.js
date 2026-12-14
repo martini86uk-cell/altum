@@ -10,7 +10,8 @@ const SITE = {
   whatsapp: "34624993314",
   facebook: "https://www.facebook.com/share/1dKvANpwEL/",
   address: "Calle Las Rosas 40, Tenerife",
-  logo: "img/logo.svg"
+  logo: "img/logo-mark.jpg",
+  logoFull: "img/logo-full.jpg"
 };
 
 const ALBUMS = [

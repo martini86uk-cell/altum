@@ -8,6 +8,7 @@ if (!TEXT[lang]) lang = 'es';
 
 // static links
 $$('.logo').forEach(i => i.src = SITE.logo);
+$('#logofull').src = SITE.logoFull;
 $$('.wa').forEach(a => a.href = 'https://wa.me/' + SITE.whatsapp);
 $$('.wan').forEach(a => a.textContent = SITE.phone);
 $$('.fb').forEach(a => a.href = SITE.facebook);
