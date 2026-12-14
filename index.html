@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Altum – Construcción en Tenerife</title>
+<meta name="claude:search" content="Website of Altum, a construction business on Tenerife: concrete, masonry, plastering, painting and carpentry. Home page with services, a photo gallery of six project albums with a full-screen viewer, and a contact page with WhatsApp, phone and Facebook. Very dark design with gold accents, in Spanish, English and Bulgarian.">
+<meta name="description" content="Altum – construcción, hormigón, albañilería, carpintería y reformas en toda Tenerife.">
+<link rel="icon" href="img/logo.svg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0f0e0c;--panel:#1a1815;--line:#2e2a24;--ink:#ece6d8;--mute:#9d978a;--gold:#c9a24d}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:120px}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 17px/1.6 Jost,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:300;line-height:1.05;margin:0}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;background:var(--gold);color:#14120f;font-weight:500;text-decoration:none;border-radius:2px;border:1px solid var(--gold)}
+.btn.alt{background:none;color:var(--ink);border-color:#4a443a}.btn.alt:hover{border-color:var(--gold)}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:sticky;top:0;z-index:10;background:rgba(15,14,12,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:12px;padding-bottom:8px}
+.brand{display:flex;align-items:center;gap:14px;text-decoration:none}
+.brand img{width:46px;height:46px;border-radius:50%}
+.brand span{font-size:24px;letter-spacing:.42em;font-weight:400}
+.lang{display:flex;gap:4px}
+.lang button{min-width:44px;min-height:34px;background:none;border:1px solid #3d382f;color:var(--mute);font:400 14px Jost,sans-serif;border-radius:2px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#14120f}
+nav{display:flex;gap:28px;padding-bottom:10px}
+nav a{text-decoration:none;color:var(--mute);padding:6px 0;font-size:16px}
+nav a:hover{color:var(--ink)}
+nav a[aria-current=page]{color:var(--ink);box-shadow:0 2px 0 var(--gold)}
+@media(max-width:520px){.brand span{font-size:19px;letter-spacing:.3em}.brand img{width:38px;height:38px}nav{gap:22px}}
+</style>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#home"><img class="logo" alt="Altum logo"><span>ALTUM</span></a>
+    <div class="lang"><button data-l="es">ES</button><button data-l="en">EN</button><button data-l="bg">BG</button></div>
+  </div>
+  <nav class="wrap"><a href="#home" data-p="home" data-t="home">Inicio</a><a href="#gallery" data-p="gallery" data-t="gallery">Galería</a><a href="#contact" data-p="contact" data-t="contact">Contacto</a></nav>
+</header>
+
+<main>
+<!-- ================= HOME ================= -->
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:40px;align-items:center;padding-top:56px;padding-bottom:56px}
+.hero h1{font-size:clamp(40px,6.4vw,80px);color:var(--ink)}
+.hero p{color:var(--mute);font-size:clamp(18px,2vw,21px);max-width:34em;margin:22px 0 30px}
+.hero .cta{display:flex;flex-wrap:wrap;gap:10px}
+.hero .big{justify-self:center;width:min(380px,80%);aspect-ratio:1;border-radius:50%;box-shadow:0 0 0 1px var(--line),0 30px 80px rgba(201,162,77,.12)}
+.strip{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;height:clamp(160px,24vw,300px)}
+.strip a{display:block;overflow:hidden}
+.strip img{width:100%;height:100%;object-fit:cover;filter:saturate(.9);transition:transform .5s}
+.strip a:hover img{transform:scale(1.05)}
+.svc{padding-top:80px;padding-bottom:80px}
+.svc h2,.proj h2{font-size:clamp(32px,4vw,48px);margin-bottom:30px}
+.svc ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:0 40px}
+.svc li{padding:20px 0;border-top:1px solid var(--line);font-size:24px;font-weight:400}
+.svc li::before{content:"";display:inline-block;width:8px;height:8px;background:var(--gold);border-radius:50%;margin:0 12px 4px 0}
+.svc small{display:block;font-size:16px;font-weight:300;color:var(--mute);margin-top:4px}
+@media(max-width:760px){.hero{grid-template-columns:1fr;padding-top:36px}.hero .big{grid-row:1;width:min(240px,64%)}.strip{grid-template-columns:repeat(3,minmax(0,1fr));height:auto}.strip a{aspect-ratio:1}}
+</style>
+<div class="page" data-page="home">
+  <section class="wrap hero">
+    <div>
+      <h1 data-t="tag">Construcción y reformas en Tenerife</h1>
+      <p data-t="lead"></p>
+      <div class="cta"><a class="btn wa" data-t="wa" target="_blank" rel="noopener">WhatsApp</a><a class="btn alt" href="#gallery" data-t="see"></a></div>
+    </div>
+    <img class="big logo" alt="">
+  </section>
+  <div class="strip" id="strip"></div>
+  <section class="wrap svc"><h2 data-t="services"></h2><ul id="svc"></ul></section>
+</div>
+
+<!-- ================= GALLERY ================= -->
+<style>
+.proj{padding-top:50px;padding-bottom:80px}
+.albums{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
+.albums a{display:block;text-decoration:none;background:var(--panel);border:1px solid var(--line);border-radius:3px;overflow:hidden}
+.albums a:hover{border-color:var(--gold)}
+.albums img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.albums div{padding:16px 18px 18px}
+.albums b{display:block;font-weight:400;font-size:22px;line-height:1.2}
+.albums small{color:var(--gold);font-size:15px}
+.back{background:none;border:1px solid #4a443a;color:var(--ink);min-height:44px;padding:0 18px;font:400 16px Jost,sans-serif;border-radius:2px;cursor:pointer;margin-bottom:24px}
+.back:hover{border-color:var(--gold)}
+#av h2{margin-bottom:8px}#av p{color:var(--mute);margin:0 0 26px}
+.grid{columns:3 160px;column-gap:10px}
+.grid button{display:block;width:100%;margin:0 0 10px;padding:0;border:0;background:var(--panel);cursor:zoom-in;break-inside:avoid;border-radius:2px;overflow:hidden}
+.grid img{display:block;width:100%;height:auto}
+</style>
+<div class="page" data-page="gallery" hidden>
+  <section class="wrap proj">
+    <div id="al"><h2 data-t="recent"></h2><div class="albums" id="albums"></div></div>
+    <div id="av" hidden><button class="back" id="back" data-t="back"></button><h2 id="at"></h2><p id="ap"></p><div class="grid" id="grid"></div></div>
+  </section>
+</div>
+
+<!-- ================= CONTACT ================= -->
+<style>
+.con{padding-top:60px;padding-bottom:90px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:50px;align-items:start}
+.con h2{font-size:clamp(34px,4.6vw,56px)}
+.con p{color:var(--mute);font-size:19px;margin:18px 0 28px}
+.con .cta{display:flex;flex-wrap:wrap;gap:10px}
+.con dl{margin:0}.con dl div{padding:18px 0;border-top:1px solid var(--line)}
+.con dt{color:var(--gold);font-size:15px}.con dd{margin:2px 0 0;font-size:22px;font-weight:400}
+.con dd a{text-decoration:none}
+@media(max-width:760px){.con{grid-template-columns:1fr;gap:30px}}
+</style>
+<div class="page" data-page="contact" hidden>
+  <section class="wrap con">
+    <div>
+      <h2 data-t="c_title"></h2><p data-t="c_text"></p>
+      <div class="cta"><a class="btn wa" target="_blank" rel="noopener">WhatsApp</a><a class="btn alt fb" target="_blank" rel="noopener">Facebook</a></div>
+    </div>
+    <dl>
+      <div><dt data-t="phone"></dt><dd><a class="tel"></a></dd></div>
+      <div><dt>WhatsApp</dt><dd><a class="wa wan" target="_blank" rel="noopener"></a></dd></div>
+      <div><dt data-t="area"></dt><dd data-t="area_v"></dd></div>
+      <div><dt data-t="address"></dt><dd><span class="addr"></span><br><a class="btn alt map" target="_blank" rel="noopener" data-t="map" style="margin-top:12px;font-size:16px;font-weight:300"></a></dd></div>
+    </dl>
+  </section>
+</div>
+</main>
+
+<style>
+footer{border-top:1px solid var(--line);padding:26px 20px;text-align:center;color:var(--mute);font-size:15px}
+footer a{color:var(--gold);text-decoration:none}
+.lb{position:fixed;inset:0;z-index:30;background:rgba(8,8,7,.97);display:flex;align-items:center;justify-content:center}
+.lb img{max-width:100%;max-height:86vh;object-fit:contain}
+.lb button{position:absolute;background:rgba(15,14,12,.7);border:1px solid var(--gold);color:var(--ink);width:52px;height:52px;border-radius:50%;font-size:30px;line-height:1;cursor:pointer}
+.lb .x{top:14px;right:14px;border-color:#4a443a}.lb .p{left:12px;top:50%;transform:translateY(-50%)}.lb .n{right:12px;top:50%;transform:translateY(-50%)}
+.lb .c{position:absolute;bottom:16px;left:0;right:0;text-align:center;color:var(--mute)}
+</style>
+<footer>© <span id="yr"></span> Altum · <span data-t="foot"></span> · <a class="fb" target="_blank" rel="noopener">Facebook</a></footer>
+<div class="lb" id="lb" role="dialog" aria-modal="true" hidden><button class="x" aria-label="Close">×</button><button class="p" aria-label="Previous">‹</button><img id="lbi" alt=""><div class="c" id="lbc"></div><button class="n" aria-label="Next">›</button></div>
+
+<script src="content.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
