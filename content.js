@@ -15,6 +15,11 @@ const SITE = {
 };
 
 const ALBUMS = [
+  { slug: "zhelyazna-pergola", count: 13, cover: 13,
+    name: { es: "Pérgola de hierro", en: "Steel pergola", bg: "Желязна пергола" },
+    text: { es: "Pérgola de tubo de acero soldado y pintado, apoyada en columnas y en el muro existente.",
+            en: "Welded and painted steel box-section pergola, supported on posts and the existing wall.",
+            bg: "Пергола от заварени и боядисани стоманени профили, стъпила на колони и на съществуващата стена." } },
   { slug: "mini-pergola-klima", count: 8, cover: 8,
     name: { es: "Mini pérgola para equipo de climatización", en: "Mini pergola for an outdoor AC / heat pump unit", bg: "Мини пергола за климатична система" },
     text: { es: "Pequeña pérgola de madera tratada con techo de chapa galvanizada para proteger la unidad exterior del sol y la lluvia.",
