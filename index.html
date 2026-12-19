@@ -84,17 +84,21 @@ nav a[aria-current=page]{color:var(--ink);box-shadow:0 2px 0 var(--gold)}
 <!-- ================= GALLERY ================= -->
 <style>
 .proj{padding-top:50px;padding-bottom:80px}
-.albums{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
+.albums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(min-width:700px){.albums{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}}
+@media(min-width:1000px){.albums{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .albums a{display:block;text-decoration:none;background:var(--panel);border:1px solid var(--line);border-radius:3px;overflow:hidden}
 .albums a:hover{border-color:var(--gold)}
 .albums img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
-.albums div{padding:16px 18px 18px}
-.albums b{display:block;font-weight:400;font-size:22px;line-height:1.2}
+.albums div{padding:12px 14px 14px}
+.albums b{display:block;font-weight:400;font-size:clamp(16px,1.6vw,20px);line-height:1.25}
 .albums small{color:var(--gold);font-size:15px}
 .back{background:none;border:1px solid #4a443a;color:var(--ink);min-height:44px;padding:0 18px;font:400 16px Jost,sans-serif;border-radius:2px;cursor:pointer;margin-bottom:24px}
 .back:hover{border-color:var(--gold)}
 #av h2{margin-bottom:8px}#av p{color:var(--mute);margin:0 0 26px}
-.grid{columns:3 160px;column-gap:10px}
+.grid{columns:2;column-gap:8px}
+@media(min-width:700px){.grid{columns:3;column-gap:10px}}
+@media(min-width:1000px){.grid{columns:4}}
 .grid button{display:block;width:100%;margin:0 0 10px;padding:0;border:0;background:var(--panel);cursor:zoom-in;break-inside:avoid;border-radius:2px;overflow:hidden}
 .grid img{display:block;width:100%;height:auto}
 </style>
@@ -152,7 +156,7 @@ footer a{color:var(--gold);text-decoration:none}
 <div class="ck" id="ck" role="dialog" aria-live="polite" hidden><p data-t="ck_text"></p><div><button id="ckyes" data-t="ck_yes"></button><button class="no" id="ckno" data-t="ck_no"></button></div></div>
 <div class="lb" id="lb" role="dialog" aria-modal="true" hidden><button class="x" aria-label="Close">×</button><button class="p" aria-label="Previous">‹</button><img id="lbi" alt=""><div class="c" id="lbc"></div><button class="n" aria-label="Next">›</button></div>
 
-<script src="content.js?v=20261219g"></script>
-<script src="app.js?v=20261219g"></script>
+<script src="content.js?v=20261219h"></script>
+<script src="app.js?v=20261219h"></script>
 </body>
 </html>
