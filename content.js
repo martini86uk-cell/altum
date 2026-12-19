@@ -15,11 +15,11 @@ const SITE = {
 };
 
 const ALBUMS = [
-  { slug: "remont-kuhnya", count: 20, cover: 7,
-    name: { es: "Reforma de cocina", en: "Kitchen renovation", bg: "Ремонт на кухня" },
-    text: { es: "Demolición, nivelación del suelo, pladur hidrófugo, cajeado de tuberías y cierre de un hueco con bloques.",
-            en: "Demolition, self-levelling floor, moisture-resistant drywall, boxed-in pipes and an opening closed with blocks.",
-            bg: "Къртене, саморазливна замазка, влагоустойчив гипсокартон, обшиване на тръби и зазиждане на отвор с блокчета." } },
+  { slug: "garazh-staya", count: 30, cover: 24,
+    name: { es: "Transformación de garaje en habitación", en: "Garage converted into a room", bg: "Трансформация на гараж във стая" },
+    text: { es: "De garaje a habitación: demolición, nivelación del suelo, pladur hidrófugo, cajeado de tuberías, cierre del portón con bloques y suelo laminado.",
+            en: "From garage to room: demolition, self-levelling floor, moisture-resistant drywall, boxed-in pipes, the garage door closed with blocks and a laminate floor.",
+            bg: "От гараж до стая: къртене, саморазливна замазка, влагоустойчив гипсокартон, обшиване на тръби, зазиждане на гаражния отвор с блокчета и ламиниран паркет." } },
   { slug: "malka-darvena-kashta", count: 15, cover: 15,
     name: { es: "Pequeña casa de madera", en: "Small wooden house", bg: "Малка дървена къща" },
     text: { es: "Pequeña casa de madera en terreno de piedra: cimientos, suelo, estructura y techo.",
