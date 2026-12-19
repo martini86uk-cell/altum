@@ -15,6 +15,11 @@ const SITE = {
 };
 
 const ALBUMS = [
+  { slug: "kartene-stalbishte", count: 14, cover: 2,
+    name: { es: "Demolición de escalera, ampliación de puerta y saneamiento", en: "Stair demolition, door widening and drainage", bg: "Къртене на стълбище, разширяване на врата и канализация" },
+    text: { es: "Demolición de una escalera, ampliación del hueco de la puerta con pilar de hormigón encofrado, nueva red de saneamiento con arquetas y canaleta.",
+            en: "Demolition of a staircase, a widened door opening with a formed concrete column, and new drainage pipes with inspection boxes and a channel drain.",
+            bg: "Къртене на стълбище, разширяване на отвора на вратата с бетонна колона в кофраж и нова канализация с ревизионни шахти и линеен отводнител." } },
   { slug: "garazh-staya", count: 30, cover: 24,
     name: { es: "Transformación de garaje en habitación", en: "Garage converted into a room", bg: "Трансформация на гараж във стая" },
     text: { es: "De garaje a habitación: demolición, nivelación del suelo, pladur hidrófugo, cajeado de tuberías, cierre del portón con bloques y suelo laminado.",
