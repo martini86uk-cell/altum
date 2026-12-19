@@ -15,6 +15,11 @@ const SITE = {
 };
 
 const ALBUMS = [
+  { slug: "pergola-marakuya", count: 20, cover: 20,
+    name: { es: "Pérgola de madera para maracuyá", en: "Wooden pergola for passion fruit", bg: "Дървена пергола за маракуя" },
+    text: { es: "Pérgola de madera para maracuyá: postes de tronco sobre piedras volcánicas, vigas y travesaños tratados.",
+            en: "Wooden pergola for climbing passion fruit: round-log posts set on volcanic stones, with treated beams and rafters.",
+            bg: "Дървена пергола за маракуя: колони от обли греди върху вулканични камъни, с обработени греди и напречници." } },
   { slug: "kartene-stalbishte", count: 14, cover: 2,
     name: { es: "Demolición de escalera, ampliación de puerta y saneamiento", en: "Stair demolition, door widening and drainage", bg: "Къртене на стълбище, разширяване на врата и канализация" },
     text: { es: "Demolición de una escalera, ampliación del hueco de la puerta con pilar de hormigón encofrado, nueva red de saneamiento con arquetas y canaleta.",
