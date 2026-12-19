@@ -15,7 +15,7 @@ const SITE = {
 };
 
 const ALBUMS = [
-  { slug: "zhelyazna-pergola", count: 13, cover: 13,
+  { slug: "zhelyazna-pergola", count: 12, cover: 12,
     name: { es: "Pérgola de hierro", en: "Steel pergola", bg: "Желязна пергола" },
     text: { es: "Pérgola de tubo de acero soldado y pintado, apoyada en columnas y en el muro existente.",
             en: "Welded and painted steel box-section pergola, supported on posts and the existing wall.",
