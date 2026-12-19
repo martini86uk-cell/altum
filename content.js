@@ -15,6 +15,11 @@ const SITE = {
 };
 
 const ALBUMS = [
+  { slug: "mini-pergola-klima", count: 8, cover: 8,
+    name: { es: "Mini pérgola para equipo de climatización", en: "Mini pergola for an outdoor AC / heat pump unit", bg: "Мини пергола за климатична система" },
+    text: { es: "Pequeña pérgola de madera tratada con techo de chapa galvanizada para proteger la unidad exterior del sol y la lluvia.",
+            en: "Small treated-timber pergola with a galvanised steel roof that shields the outdoor unit from sun and rain.",
+            bg: "Малка пергола от обработено дърво с покрив от поцинкована ламарина, която пази външното тяло от слънце и дъжд." } },
   { slug: "pergola-marakuya", count: 20, cover: 20,
     name: { es: "Pérgola de madera para maracuyá", en: "Wooden pergola for passion fruit", bg: "Дървена пергола за маракуя" },
     text: { es: "Pérgola de madera para maracuyá: postes de tronco sobre piedras volcánicas, vigas y travesaños tratados.",
