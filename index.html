@@ -141,10 +141,18 @@ footer a{color:var(--gold);text-decoration:none}
 .lb .x{top:14px;right:14px;border-color:#4a443a}.lb .p{left:12px;top:50%;transform:translateY(-50%)}.lb .n{right:12px;top:50%;transform:translateY(-50%)}
 .lb .c{position:absolute;bottom:16px;left:0;right:0;text-align:center;color:var(--mute)}
 </style>
-<footer>© <span id="yr"></span> Altum · <span data-t="foot"></span> · <a class="fb" target="_blank" rel="noopener">Facebook</a></footer>
+<footer>© <span id="yr"></span> Altum · <span data-t="foot"></span> · <a class="fb" target="_blank" rel="noopener">Facebook</a> · <a href="#" id="ckopen" data-t="ck_link">Cookies</a></footer>
+<style>
+.ck{position:fixed;left:12px;right:12px;bottom:12px;z-index:40;max-width:620px;margin:0 auto;background:var(--panel);border:1px solid var(--gold);border-radius:4px;padding:18px 20px;box-shadow:0 10px 40px rgba(0,0,0,.5)}
+.ck p{margin:0 0 14px;font-size:15px;color:var(--ink)}
+.ck div{display:flex;flex-wrap:wrap;gap:10px}
+.ck button{min-height:44px;padding:0 20px;border-radius:2px;font:500 15px Jost,sans-serif;cursor:pointer;border:1px solid var(--gold);background:var(--gold);color:#14120f}
+.ck button.no{background:none;color:var(--ink);border-color:#4a443a}
+</style>
+<div class="ck" id="ck" role="dialog" aria-live="polite" hidden><p data-t="ck_text"></p><div><button id="ckyes" data-t="ck_yes"></button><button class="no" id="ckno" data-t="ck_no"></button></div></div>
 <div class="lb" id="lb" role="dialog" aria-modal="true" hidden><button class="x" aria-label="Close">×</button><button class="p" aria-label="Previous">‹</button><img id="lbi" alt=""><div class="c" id="lbc"></div><button class="n" aria-label="Next">›</button></div>
 
-<script src="content.js?v=20261219f"></script>
-<script src="app.js?v=20261219f"></script>
+<script src="content.js?v=20261219g"></script>
+<script src="app.js?v=20261219g"></script>
 </body>
 </html>

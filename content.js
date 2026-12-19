@@ -10,6 +10,7 @@ const SITE = {
   whatsapp: "34624993314",
   facebook: "https://www.facebook.com/share/1dKvANpwEL/",
   address: "Calle Las Rosas 40, Tenerife",
+  clarity: "zvptls48x6",
   logo: "img/logo-mark.jpg",
   logoFull: "img/logo-full.jpg"
 };
@@ -89,7 +90,8 @@ const TEXT = {
     c_title: "Hablemos de tu obra",
     c_text: "Envía un mensaje o llama. Trabajamos en toda Tenerife.",
     phone: "Teléfono", area: "Zona", area_v: "Toda Tenerife", address: "Dirección", map: "Abrir en Google Maps",
-    foot: "Construcción en Tenerife"
+    foot: "Construcción en Tenerife",
+    ck_text: "Usamos cookies de análisis (Microsoft Clarity) para ver de forma anónima cómo se usa la web y mejorarla. No se guardan datos personales como tu nombre o teléfono.", ck_yes: "Aceptar", ck_no: "Rechazar", ck_link: "Cookies"
   },
   en: {
     home: "Home", gallery: "Gallery", contact: "Contact",
@@ -102,7 +104,8 @@ const TEXT = {
     c_title: "Let's talk about your project",
     c_text: "Send a message or call. We work all over Tenerife.",
     phone: "Phone", area: "Area", area_v: "All of Tenerife", address: "Address", map: "Open in Google Maps",
-    foot: "Construction in Tenerife"
+    foot: "Construction in Tenerife",
+    ck_text: "We use analytics cookies (Microsoft Clarity) to see anonymously how the site is used and improve it. No personal data such as your name or phone number is stored.", ck_yes: "Accept", ck_no: "Decline", ck_link: "Cookies"
   },
   bg: {
     home: "Начало", gallery: "Галерия", contact: "Контакти",
@@ -115,6 +118,7 @@ const TEXT = {
     c_title: "Да поговорим за вашия обект",
     c_text: "Пишете или се обадете. Работим на цялото Тенерифе.",
     phone: "Телефон", area: "Район", area_v: "Цялото Тенерифе", address: "Адрес", map: "Отвори в Google Maps",
-    foot: "Строителство в Тенерифе"
+    foot: "Строителство в Тенерифе",
+    ck_text: "Използваме аналитични бисквитки (Microsoft Clarity), за да виждаме анонимно как се ползва сайтът и да го подобряваме. Не се пазят лични данни като име или телефон.", ck_yes: "Приемам", ck_no: "Отказвам", ck_link: "Бисквитки"
   }
 };

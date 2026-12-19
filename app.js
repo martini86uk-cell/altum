@@ -18,6 +18,31 @@ $$('.addr').forEach(a => a.textContent = SITE.address);
 $$('.map').forEach(a => a.href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(SITE.address));
 $('#yr').textContent = new Date().getFullYear();
 
+// ---- Analytics (Microsoft Clarity), only after consent ----
+const CK = 'altum-cookies';
+let ck = null; try { ck = localStorage.getItem(CK); } catch (e) {}
+function loadClarity() {
+  if (window.clarity || !SITE.clarity) return;
+  (function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+    t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+    y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script",SITE.clarity);
+  window.clarity('consent');
+}
+const track = (ev, key, val) => { try { if (!window.clarity) return; if (key) window.clarity('set', key, val); window.clarity('event', ev); } catch (e) {} };
+function setCk(v) { ck = v; try { localStorage.setItem(CK, v); } catch (e) {} $('#ck').hidden = true; if (v === 'yes') { loadClarity(); track('page_' + (location.hash.slice(1) || 'home')); } }
+if (ck === 'yes') loadClarity(); else if (ck !== 'no') $('#ck').hidden = false;
+$('#ckyes').onclick = () => setCk('yes');
+$('#ckno').onclick = () => setCk('no');
+$('#ckopen').onclick = e => { e.preventDefault(); $('#ck').hidden = false; };
+document.addEventListener('click', e => {
+  const a = e.target.closest('a'); if (!a) return;
+  if (a.classList.contains('wa')) track('whatsapp_click');
+  else if (a.classList.contains('tel')) track('call_click');
+  else if (a.classList.contains('sms')) track('sms_click');
+  else if (a.classList.contains('fb')) track('facebook_click');
+  else if (a.classList.contains('map')) track('map_click');
+});
+
 const img = (a, n, thumb) => `img/${a.slug}/${thumb ? 'thumb/' : ''}${pad(n)}.jpg`;
 
 function render() {
@@ -38,6 +63,7 @@ function route() {
   const album = h.startsWith('p-') ? ALBUMS.find(a => 'p-' + a.slug === h) : null;
   const page = album ? 'gallery' : (['home', 'gallery', 'contact'].includes(h) ? h : 'home');
   $$('.page').forEach(p => p.hidden = p.dataset.page !== page);
+  track('page_' + page, 'page', page);
   $$('nav a').forEach(a => a.toggleAttribute('aria-current', a.dataset.p === page) && a.setAttribute('aria-current', 'page'));
   $('#al').hidden = !!album; $('#av').hidden = !album;
   if (album) {
@@ -48,6 +74,7 @@ function route() {
     }
     $('#at').textContent = album.name[lang];
     $('#ap').textContent = album.text[lang];
+    track('album_' + album.slug, 'album', album.slug);
   } else cur = null;
 }
 
@@ -60,7 +87,7 @@ function closeLb() { $('#lb').hidden = true; document.body.style.overflow = ''; 
 
 $$('.lang button').forEach(b => b.onclick = () => { lang = b.dataset.l; try { localStorage.setItem('altum-lang', lang); } catch (e) {} render(); });
 $('#back').onclick = () => { location.hash = 'gallery'; };
-$('#grid').onclick = e => { const b = e.target.closest('button'); if (!b) return; show(+b.dataset.i); $('#lb').hidden = false; document.body.style.overflow = 'hidden'; };
+$('#grid').onclick = e => { const b = e.target.closest('button'); if (!b) return; show(+b.dataset.i); $('#lb').hidden = false; document.body.style.overflow = 'hidden'; track('photo_open', 'album', cur.slug); };
 $('#lb .x').onclick = closeLb;
 $('#lb .p').onclick = () => show(idx - 1);
 $('#lb .n').onclick = () => show(idx + 1);
