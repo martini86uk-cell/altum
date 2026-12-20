@@ -41,6 +41,7 @@ document.addEventListener('click', e => {
   else if (a.classList.contains('sms')) track('sms_click');
   else if (a.classList.contains('fb')) track('facebook_click');
   else if (a.classList.contains('map')) track('map_click');
+  else if (a.classList.contains('patreon')) track('patreon_click');
 });
 
 const img = (a, n, thumb) => `img/${a.slug}/${thumb ? 'thumb/' : ''}${pad(n)}.jpg`;
@@ -54,6 +55,17 @@ function render() {
   $('#svc').innerHTML = T.svc.map(([h, s]) => `<li>${esc(h)}<small>${esc(s)}</small></li>`).join('');
   $('#strip').innerHTML = ALBUMS.slice(0, 6).map(a => `<a href="#p-${a.slug}" aria-label="${esc(a.name[lang])}"><img src="${img(a, a.cover, 1)}" alt="" loading="lazy"></a>`).join('');
   $('#albums').innerHTML = ALBUMS.map(a => `<a href="#p-${a.slug}"><img src="${img(a, a.cover, 1)}" alt="" loading="lazy"><div><b>${esc(a.name[lang])}</b><small>${a.count} ${esc(T.photos)}</small></div></a>`).join('');
+  // academy
+  const A = ACADEMY;
+  $('#vids').innerHTML = A.free_videos.length
+    ? A.free_videos.map(id => `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}" title="Video" loading="lazy" allowfullscreen></iframe>`).join('')
+    : `<p class="empty">${esc(T.ac_free_empty)}</p>`;
+  const tier = (name, price, items, pro) => `<div class="tier${pro ? ' pro' : ''}">${pro ? `<span class="tag">${esc(T.popular)}</span>` : ''}<h4>${name}</h4>
+    <p class="pr">${price ? esc(price) + ` <small>${esc(T.per_month)}</small>` : `<small>${esc(T.soon)}</small>`}</p>
+    <ul>${items.map(i => `<li>${esc(i)}</li>`).join('')}</ul>
+    <a class="btn${pro ? '' : ' alt'} patreon" ${A.patreon ? `href="${esc(A.patreon)}" target="_blank" rel="noopener"` : 'aria-disabled="true"'}>${esc(A.patreon ? T.join : T.soon)}</a></div>`;
+  $('#tiers').innerHTML = tier('Beginners', A.beginners, T.b_items, false) + tier('Professionals', A.professionals, T.p_items, true);
+  $('#steps').innerHTML = T.steps.map(([h, t]) => `<li><b>${esc(h)}</b>${esc(t)}</li>`).join('');
   route();
 }
 
@@ -61,7 +73,7 @@ let cur = null, idx = 0;
 function route() {
   const h = location.hash.slice(1) || 'home';
   const album = h.startsWith('p-') ? ALBUMS.find(a => 'p-' + a.slug === h) : null;
-  const page = album ? 'gallery' : (['home', 'gallery', 'contact'].includes(h) ? h : 'home');
+  const page = album ? 'gallery' : (['home', 'gallery', 'academy', 'contact'].includes(h) ? h : 'home');
   $$('.page').forEach(p => p.hidden = p.dataset.page !== page);
   track('page_' + page, 'page', page);
   $$('nav a').forEach(a => a.toggleAttribute('aria-current', a.dataset.p === page) && a.setAttribute('aria-current', 'page'));

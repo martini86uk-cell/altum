@@ -78,6 +78,17 @@ const ALBUMS = [
             bg: "Голяма люлка от обли греди за фестивала Wake Up / „Събуди се“." } }
 ];
 
+/* ---------- АКАДЕМИЯ (Patreon) ----------
+   patreon: линк към твоята Patreon страница, напр. "https://www.patreon.com/altum"
+   beginners / professionals: цена на месец, напр. "5 €" (празно = „скоро“)
+   free_videos: безплатни видеа от YouTube – само ID-то, напр. "dQw4w9WgXcQ"   */
+const ACADEMY = {
+  patreon: "",
+  beginners: "",
+  professionals: "",
+  free_videos: []
+};
+
 const TEXT = {
   es: {
     home: "Inicio", gallery: "Galería", contact: "Contacto",
@@ -91,7 +102,8 @@ const TEXT = {
     c_text: "Envía un mensaje o llama. Trabajamos en toda Tenerife.",
     phone: "Teléfono", area: "Zona", area_v: "Toda Tenerife", address: "Dirección", map: "Abrir en Google Maps",
     foot: "Construcción en Tenerife",
-    ck_text: "Usamos cookies de análisis (Microsoft Clarity) para ver de forma anónima cómo se usa la web y mejorarla. No se guardan datos personales como tu nombre o teléfono.", ck_yes: "Aceptar", ck_no: "Rechazar", ck_link: "Cookies"
+    ck_text: "Usamos cookies de análisis (Microsoft Clarity) para ver de forma anónima cómo se usa la web y mejorarla. No se guardan datos personales como tu nombre o teléfono.", ck_yes: "Aceptar", ck_no: "Rechazar", ck_link: "Cookies",
+    ac: "Academia", ac_title: "Academia Altum", ac_lead: "Aprende a construir con nosotros: vídeos paso a paso de obras reales en Tenerife y planos listos para usar. Algunos vídeos son gratis; el contenido completo está disponible por suscripción.", ac_free: "Vídeos gratuitos", ac_free_empty: "Los primeros vídeos gratuitos llegarán pronto.", ac_plans: "Planes de suscripción", per_month: "/ mes", soon: "Próximamente", join: "Suscribirse en Patreon", popular: "Más completo", b_items: ["Vídeos paso a paso para empezar", "Herramientas y materiales básicos", "Pérgolas, encofrados y trabajos sencillos", "Nuevos vídeos cada mes"], p_items: ["Todo lo del plan Beginners", "Vídeos detallados con trucos de oficio", "Carpetas con planos de casas, pérgolas y cúpulas", "Listas de materiales y medidas", "Preguntas directas al autor"], ac_how: "Cómo funciona", steps: [["Elige un plan", "Beginners o Professionals."], ["Suscríbete en Patreon", "Pago seguro con tarjeta o PayPal. Puedes cancelar cuando quieras."], ["Accede al contenido", "Vídeos y planos en tu cuenta de Patreon, desde el móvil o el ordenador."]], ac_note: "Los pagos y el acceso se gestionan en Patreon."
   },
   en: {
     home: "Home", gallery: "Gallery", contact: "Contact",
@@ -105,7 +117,8 @@ const TEXT = {
     c_text: "Send a message or call. We work all over Tenerife.",
     phone: "Phone", area: "Area", area_v: "All of Tenerife", address: "Address", map: "Open in Google Maps",
     foot: "Construction in Tenerife",
-    ck_text: "We use analytics cookies (Microsoft Clarity) to see anonymously how the site is used and improve it. No personal data such as your name or phone number is stored.", ck_yes: "Accept", ck_no: "Decline", ck_link: "Cookies"
+    ck_text: "We use analytics cookies (Microsoft Clarity) to see anonymously how the site is used and improve it. No personal data such as your name or phone number is stored.", ck_yes: "Accept", ck_no: "Decline", ck_link: "Cookies",
+    ac: "Academy", ac_title: "Altum Academy", ac_lead: "Learn to build with us: step-by-step videos from real projects in Tenerife and ready-to-use drawings. Some videos are free; the full content is available by subscription.", ac_free: "Free videos", ac_free_empty: "The first free videos are coming soon.", ac_plans: "Subscription plans", per_month: "/ month", soon: "Coming soon", join: "Join on Patreon", popular: "Most complete", b_items: ["Step-by-step videos to get started", "Basic tools and materials", "Pergolas, formwork and simple jobs", "New videos every month"], p_items: ["Everything in Beginners", "Detailed videos with trade secrets", "Folders with drawings of houses, pergolas and domes", "Material lists and measurements", "Direct questions to the author"], ac_how: "How it works", steps: [["Choose a plan", "Beginners or Professionals."], ["Subscribe on Patreon", "Secure payment by card or PayPal. Cancel any time."], ["Access the content", "Videos and drawings in your Patreon account, on phone or computer."]], ac_note: "Payments and access are handled by Patreon."
   },
   bg: {
     home: "Начало", gallery: "Галерия", contact: "Контакти",
@@ -119,6 +132,7 @@ const TEXT = {
     c_text: "Пишете или се обадете. Работим на цялото Тенерифе.",
     phone: "Телефон", area: "Район", area_v: "Цялото Тенерифе", address: "Адрес", map: "Отвори в Google Maps",
     foot: "Строителство в Тенерифе",
-    ck_text: "Използваме аналитични бисквитки (Microsoft Clarity), за да виждаме анонимно как се ползва сайтът и да го подобряваме. Не се пазят лични данни като име или телефон.", ck_yes: "Приемам", ck_no: "Отказвам", ck_link: "Бисквитки"
+    ck_text: "Използваме аналитични бисквитки (Microsoft Clarity), за да виждаме анонимно как се ползва сайтът и да го подобряваме. Не се пазят лични данни като име или телефон.", ck_yes: "Приемам", ck_no: "Отказвам", ck_link: "Бисквитки",
+    ac: "Академия", ac_title: "Академия Altum", ac_lead: "Научете се да строите с нас: видеа стъпка по стъпка от реални обекти в Тенерифе и готови чертежи. Част от видеата са безплатни, а пълното съдържание е с абонамент.", ac_free: "Безплатни видеа", ac_free_empty: "Първите безплатни видеа идват скоро.", ac_plans: "Абонаментни планове", per_month: "/ месец", soon: "Скоро", join: "Абонирай се в Patreon", popular: "Най-пълен", b_items: ["Видеа стъпка по стъпка за начинаещи", "Основни инструменти и материали", "Перголи, кофраж и по-прости задачи", "Нови видеа всеки месец"], p_items: ["Всичко от Beginners", "Подробни видеа с тайните на занаята", "Папки с чертежи на къщи, перголи и куполи", "Списъци с материали и размери", "Директни въпроси към автора"], ac_how: "Как работи", steps: [["Изберете план", "Beginners или Professionals."], ["Абонирайте се в Patreon", "Сигурно плащане с карта или PayPal. Може да се откажете по всяко време."], ["Гледайте съдържанието", "Видеата и чертежите са в профила ви в Patreon, от телефон или компютър."]], ac_note: "Плащанията и достъпът се управляват от Patreon."
   }
 };
