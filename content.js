@@ -16,6 +16,11 @@ const SITE = {
 };
 
 const ALBUMS = [
+  { slug: "gradina-pateka", count: 20, cover: 18,
+    name: { es: "Jardín nuevo con camino de piedra y drenaje", en: "New garden with a flagstone path and drainage", bg: "Нова градина с пътека от редени камъни и дренаж" },
+    text: { es: "Drenaje con tuberías y arqueta, nivelación del terreno con miniexcavadora, aporte de tierra, camino y terraza de piedra natural colocada a mano y plantación del jardín.",
+            en: "Drainage pipes and an inspection box, ground levelling with a mini excavator, new topsoil, a hand-laid natural flagstone path and patio, and garden planting.",
+            bg: "Дренаж с тръби и шахта, подравняване на терена с мини багер, нова пръст, пътека и площадка от ръчно редени естествени камъни и засаждане на градината." } },
   { slug: "zhelyazna-pergola", count: 12, cover: 12,
     name: { es: "Pérgola de hierro", en: "Steel pergola", bg: "Желязна пергола" },
     text: { es: "Pérgola de tubo de acero soldado y pintado, apoyada en columnas y en el muro existente.",
