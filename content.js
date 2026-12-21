@@ -16,7 +16,7 @@ const SITE = {
 };
 
 const ALBUMS = [
-  { slug: "gradina-pateka", count: 20, cover: 18,
+  { slug: "gradina-pateka", count: 34, cover: 32,
     name: { es: "Jardín nuevo con camino de piedra y drenaje", en: "New garden with a flagstone path and drainage", bg: "Нова градина с пътека от редени камъни и дренаж" },
     text: { es: "Drenaje con tuberías y arqueta, nivelación del terreno con miniexcavadora, aporte de tierra, camino y terraza de piedra natural colocada a mano y plantación del jardín.",
             en: "Drainage pipes and an inspection box, ground levelling with a mini excavator, new topsoil, a hand-laid natural flagstone path and patio, and garden planting.",
