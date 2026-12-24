@@ -31,7 +31,11 @@ header{position:sticky;top:0;z-index:10;background:rgba(15,14,12,.94);backdrop-f
 .brand{display:flex;align-items:center;gap:14px;text-decoration:none}
 .brand img{width:46px;height:46px;border-radius:50%}
 .brand span{font-size:24px;letter-spacing:.42em;font-weight:400}
+.tools{display:flex;align-items:center;gap:10px}
 .lang{display:flex;gap:4px}
+.fbh{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;background:#1877f2;color:#fff;flex:none}
+.fbh:hover{filter:brightness(1.12)}
+.fbh svg{width:20px;height:20px;fill:currentColor}
 .lang button{min-width:44px;min-height:34px;background:none;border:1px solid #3d382f;color:var(--mute);font:400 14px Jost,sans-serif;border-radius:2px;cursor:pointer}
 .lang button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#14120f}
 nav{display:flex;gap:28px;padding-bottom:10px}
@@ -45,7 +49,7 @@ nav a[aria-current=page]{color:var(--ink);box-shadow:0 2px 0 var(--gold)}
 <header>
   <div class="wrap bar">
     <a class="brand" href="#home"><img class="logo" alt="Altum logo"><span>ALTUM</span></a>
-    <div class="lang"><button data-l="es">ES</button><button data-l="en">EN</button><button data-l="bg">BG</button></div>
+    <div class="tools"><a class="fbh fb" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 22v-8.2h2.8l.4-3.2h-3.2V8.5c0-.9.3-1.6 1.6-1.6h1.7V4.1c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.4H7.3v3.2h2.8V22h3.4z"/></svg></a><div class="lang"><button data-l="es">ES</button><button data-l="en">EN</button><button data-l="bg">BG</button></div></div>
   </div>
   <nav class="wrap"><a href="#home" data-p="home" data-t="home">Inicio</a><a href="#gallery" data-p="gallery" data-t="gallery">Galería</a><a href="#academy" data-p="academy" data-t="ac">Academia</a><a href="#quote" data-p="quote" data-t="quote">Presupuesto</a><a href="#contact" data-p="contact" data-t="contact">Contacto</a></nav>
 </header>
@@ -249,7 +253,7 @@ footer a{color:var(--gold);text-decoration:none}
 <div class="ck" id="ck" role="dialog" aria-live="polite" hidden><p data-t="ck_text"></p><div><button id="ckyes" data-t="ck_yes"></button><button class="no" id="ckno" data-t="ck_no"></button></div></div>
 <div class="lb" id="lb" role="dialog" aria-modal="true" hidden><button class="x" aria-label="Close">×</button><button class="p" aria-label="Previous">‹</button><img id="lbi" alt=""><div class="c" id="lbc"></div><button class="n" aria-label="Next">›</button></div>
 
-<script src="content.js?v=20261224c"></script>
-<script src="app.js?v=20261224c"></script>
+<script src="content.js?v=20261224a"></script>
+<script src="app.js?v=20261224a"></script>
 </body>
 </html>
