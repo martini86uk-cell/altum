@@ -60,13 +60,16 @@ nav a[aria-current=page]{color:var(--ink);box-shadow:0 2px 0 var(--gold)}
 .strip a{display:block;overflow:hidden}
 .strip img{width:100%;height:100%;object-fit:cover;filter:saturate(.9);transition:transform .5s}
 .strip a:hover img{transform:scale(1.05)}
+.bio{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:22px 60px;padding-top:80px}
+.bio h2{font-size:clamp(32px,4vw,48px)}
+.bio p{margin:0;max-width:36em;font-size:clamp(18px,2vw,21px)}
 .svc{padding-top:80px;padding-bottom:80px}
 .svc h2,.proj h2{font-size:clamp(32px,4vw,48px);margin-bottom:30px}
 .svc ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:0 40px}
 .svc li{padding:20px 0;border-top:1px solid var(--line);font-size:24px;font-weight:400}
 .svc li::before{content:"";display:inline-block;width:8px;height:8px;background:var(--gold);border-radius:50%;margin:0 12px 4px 0}
 .svc small{display:block;font-size:16px;font-weight:300;color:var(--mute);margin-top:4px}
-@media(max-width:760px){.hero{grid-template-columns:1fr;padding-top:36px}.hero .big{grid-row:1}.strip{grid-template-columns:repeat(3,minmax(0,1fr));height:auto}.strip a{aspect-ratio:1}}
+@media(max-width:760px){.bio{grid-template-columns:1fr}.hero{grid-template-columns:1fr;padding-top:36px}.hero .big{grid-row:1}.strip{grid-template-columns:repeat(3,minmax(0,1fr));height:auto}.strip a{aspect-ratio:1}}
 </style>
 <div class="page" data-page="home">
   <section class="wrap hero">
@@ -78,6 +81,7 @@ nav a[aria-current=page]{color:var(--ink);box-shadow:0 2px 0 var(--gold)}
     <img class="big" id="logofull" alt="Altum – Reformas, construcción, mantenimiento – Tenerife">
   </section>
   <div class="strip" id="strip"></div>
+  <section class="wrap bio"><h2 data-t="bio_title"></h2><p data-t="bio"></p></section>
   <section class="wrap svc"><h2 data-t="services"></h2><ul id="svc"></ul></section>
 </div>
 
@@ -194,7 +198,7 @@ footer a{color:var(--gold);text-decoration:none}
 <div class="ck" id="ck" role="dialog" aria-live="polite" hidden><p data-t="ck_text"></p><div><button id="ckyes" data-t="ck_yes"></button><button class="no" id="ckno" data-t="ck_no"></button></div></div>
 <div class="lb" id="lb" role="dialog" aria-modal="true" hidden><button class="x" aria-label="Close">×</button><button class="p" aria-label="Previous">‹</button><img id="lbi" alt=""><div class="c" id="lbc"></div><button class="n" aria-label="Next">›</button></div>
 
-<script src="content.js?v=20261221b"></script>
-<script src="app.js?v=20261221b"></script>
+<script src="content.js?v=20261224a"></script>
+<script src="app.js?v=20261224a"></script>
 </body>
 </html>
