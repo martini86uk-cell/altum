@@ -73,7 +73,7 @@ let cur = null, idx = 0;
 function route() {
   const h = location.hash.slice(1) || 'home';
   const album = h.startsWith('p-') ? ALBUMS.find(a => 'p-' + a.slug === h) : null;
-  const page = album ? 'gallery' : (['home', 'gallery', 'academy', 'contact'].includes(h) ? h : 'home');
+  const page = album ? 'gallery' : (['home', 'gallery', 'academy', 'quote', 'contact'].includes(h) ? h : 'home');
   $$('.page').forEach(p => p.hidden = p.dataset.page !== page);
   track('page_' + page, 'page', page);
   $$('nav a').forEach(a => a.toggleAttribute('aria-current', a.dataset.p === page) && a.setAttribute('aria-current', 'page'));
@@ -108,6 +108,80 @@ let sx = null;
 $('#lb').addEventListener('touchstart', e => sx = e.touches[0].clientX, { passive: true });
 $('#lb').addEventListener('touchend', e => { if (sx == null) return; const d = e.changedTouches[0].clientX - sx; if (Math.abs(d) > 50) show(idx + (d < 0 ? 1 : -1)); sx = null; });
 addEventListener('keydown', e => { if ($('#lb').hidden) return; if (e.key === 'Escape') closeLb(); if (e.key === 'ArrowLeft') show(idx - 1); if (e.key === 'ArrowRight') show(idx + 1); });
+// ---- Quote form: goes by email through FormSubmit (SITE.form), photos are shrunk on the phone first ----
+const Q = { name: $('#q-name'), phone: $('#q-phone'), what: $('#q-what') };
+const valid = { name: v => v.trim() !== '', phone: v => v.replace(/\D/g, '').length >= 7, what: v => v.trim().length > 2 };
+const MAX_SHOTS = 10;
+let shots = [], adding = Promise.resolve();
+const say = (el, key) => { el.hidden = !key; if (key) { el.dataset.t = key; el.textContent = TEXT[lang][key]; } };
+function check(k) {
+  const ok = valid[k](Q[k].value);
+  Q[k].setAttribute('aria-invalid', !ok); $('#qe-' + k).hidden = ok;
+  return ok;
+}
+Object.keys(Q).forEach(k => Q[k].oninput = () => { if (Q[k].getAttribute('aria-invalid') === 'true') check(k); });
+
+async function shrink(file) {
+  const url = URL.createObjectURL(file), im = new Image();
+  try {
+    im.src = url; await im.decode();
+    const k = Math.min(1, 1600 / Math.max(im.naturalWidth, im.naturalHeight)), c = document.createElement('canvas');
+    c.width = Math.round(im.naturalWidth * k); c.height = Math.round(im.naturalHeight * k);
+    const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(im, 0, 0, c.width, c.height);
+    let b;
+    for (const q of [.8, .6, .4, .25]) { b = await new Promise(r => c.toBlob(r, 'image/jpeg', q)); if (b.size < 9e5) break; } // 10 photos stay under the 10 MB limit
+    return b;
+  } finally { URL.revokeObjectURL(url); }
+}
+function drawShots() {
+  const box = $('#q-shots');
+  box.hidden = !shots.length;
+  box.innerHTML = shots.map((s, i) => `<div><img src="${s.url}" alt=""><button type="button" data-i="${i}" aria-label="${esc(TEXT[lang].q_remove)} ${i + 1}"></button></div>`).join('');
+}
+async function addShots(files) {
+  say($('#qe-photo'), '');
+  for (const f of files) {
+    if (shots.length >= MAX_SHOTS) { say($('#qe-photo'), 'q_e_max'); break; }
+    try { const b = await shrink(f); shots.push({ b, url: URL.createObjectURL(b) }); drawShots(); }
+    catch (e) { say($('#qe-photo'), 'q_e_photo'); }
+  }
+}
+$('#q-files').onchange = e => { const f = [...e.target.files]; e.target.value = ''; adding = adding.then(() => addShots(f)); };
+$('#q-shots').onclick = e => { const b = e.target.closest('button'); if (!b) return; URL.revokeObjectURL(shots.splice(+b.dataset.i, 1)[0].url); say($('#qe-photo'), ''); drawShots(); };
+
+// number for a wa.me link, only when the country code is certain
+const waNum = p => { const d = p.replace(/\D/g, ''); return /^\s*\+/.test(p) ? d : d.startsWith('00') ? d.slice(2) : /^[6-9]\d{8}$/.test(d) ? '34' + d : ''; };
+
+$('#qf').onsubmit = async e => {
+  e.preventDefault();
+  const bad = Object.keys(Q).filter(k => !check(k));
+  if (bad.length) return Q[bad[0]].focus();
+  const btn = $('#q-send'), T = TEXT[lang], name = Q.name.value.trim(), phone = Q.phone.value.trim(), what = Q.what.value.trim();
+  btn.disabled = true; say(btn, 'q_sending'); $('#q-fail').hidden = true;
+  try {
+    await adding;
+    if (!SITE.form) throw new Error('SITE.form is empty');
+    const d = new FormData(), add = (k, v) => v && d.append(k, v);
+    add('_subject', 'Нова заявка от сайта: ' + name); add('_template', 'table'); add('_honey', $('#q-hp').value);
+    add('Име', name); add('Телефон', phone); add('WhatsApp', waNum(phone) && 'https://wa.me/' + waNum(phone));
+    add('Какво иска', what); add('Снимки', String(shots.length)); add('Език', lang.toUpperCase());
+    shots.forEach((s, i) => d.append('attachment' + (i ? i + 1 : ''), s.b, `foto-${i + 1}.jpg`));
+    const stop = new AbortController(), t = setTimeout(() => stop.abort(), 120000);
+    const r = await fetch('https://formsubmit.co/ajax/' + SITE.form, { method: 'POST', headers: { Accept: 'application/json' }, body: d, signal: stop.signal });
+    const j = await r.json(); clearTimeout(t);
+    if (!r.ok || String(j.success) !== 'true') throw new Error(j.message || r.status);
+    $('#qf').reset(); shots.forEach(s => URL.revokeObjectURL(s.url)); shots = []; drawShots(); say($('#qe-photo'), '');
+    $('#qf').hidden = true; $('#q-ok').hidden = false; scrollTo(0, 0); $('#q-ok').focus({ preventScroll: true });
+    track('quote_sent');
+  } catch (err) {
+    console.warn('quote form:', err);
+    $('#q-wa').href = 'https://wa.me/' + SITE.whatsapp + '?text=' + encodeURIComponent(`${T.wa_msg}\n\n${T.q_name}: ${name}\n${T.phone}: ${phone}\n\n${what}`);
+    $('#q-fail').hidden = false; $('#q-fail').scrollIntoView({ block: 'nearest' }); track('quote_error');
+  }
+  btn.disabled = false; say(btn, 'q_send');
+};
+$('#q-again').onclick = () => { $('#q-ok').hidden = true; $('#qf').hidden = false; Q.name.focus(); };
+
 addEventListener('hashchange', () => { closeLb(); route(); scrollTo(0, 0); });
 render();
 }
