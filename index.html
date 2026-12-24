@@ -177,7 +177,7 @@ nav a[aria-current=page]{color:var(--ink);box-shadow:0 2px 0 var(--gold)}
 .shots button{position:absolute;top:0;right:0;width:44px;height:44px;border:0;background:none;padding:0;cursor:pointer}
 .shots button::before{content:"×";display:block;width:28px;height:28px;margin:4px 4px 0 auto;border-radius:50%;background:rgba(15,14,12,.85);color:var(--ink);font:400 20px/27px Jost,sans-serif}
 .quote .priv{margin:0;color:var(--mute);font-size:15px;line-height:1.5}
-.quote .fail{border:1px solid #e58e6c;border-radius:3px;padding:16px 18px}.quote .fail p{margin:0 0 14px}
+.quote .note{border:1px solid var(--gold);border-radius:3px;padding:16px 18px}.quote .note.bad{border-color:#e58e6c}.quote .note p{margin:0 0 14px}
 .quote .hp{position:absolute;left:-9999px}
 .quote .sent{border:1px solid var(--gold);border-radius:4px;background:var(--panel);padding:30px 26px;outline:none}
 .quote .sent h3{font-size:clamp(28px,3vw,36px)}.quote .sent p{color:var(--mute);font-size:19px;margin:12px 0 24px}.quote .sent .back{margin:0}
@@ -191,10 +191,10 @@ nav a[aria-current=page]{color:var(--ink);box-shadow:0 2px 0 var(--gold)}
         <div><label class="lbl" for="q-name" data-t="q_name"></label><input class="in" id="q-name" autocomplete="name" maxlength="80" required aria-describedby="qe-name"><small class="err" id="qe-name" data-t="q_e_name" hidden></small></div>
         <div><label class="lbl" for="q-phone" data-t="phone"></label><input class="in" id="q-phone" type="tel" autocomplete="tel" maxlength="30" required aria-describedby="qe-phone"><small class="err" id="qe-phone" data-t="q_e_phone" hidden></small></div>
         <div><label class="lbl" for="q-what" data-t="q_what"></label><small class="hint" id="qh-what" data-t="q_what_hint"></small><textarea class="in" id="q-what" maxlength="3000" required aria-describedby="qh-what qe-what"></textarea><small class="err" id="qe-what" data-t="q_e_what" hidden></small></div>
-        <div><span class="lbl" data-t="q_photos"></span><small class="hint" id="qh-photo" data-t="q_photos_hint"></small><div class="shots" id="q-shots" hidden></div><label class="btn alt pick"><span data-t="q_add"></span><input type="file" id="q-files" accept="image/*" multiple aria-describedby="qh-photo qe-photo"></label><small class="err" id="qe-photo" role="status" hidden></small></div>
+        <div id="q-photos"><span class="lbl" data-t="q_photos"></span><small class="hint" id="qh-photo" data-t="q_photos_hint"></small><div class="shots" id="q-shots" hidden></div><label class="btn alt pick"><span data-t="q_add"></span><input type="file" id="q-files" accept="image/*" multiple aria-describedby="qh-photo qe-photo"></label><small class="err" id="qe-photo" role="status" hidden></small></div>
         <input class="hp" id="q-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
         <button class="btn" id="q-send" data-t="q_send"></button>
-        <div class="fail" id="q-fail" role="alert" hidden><p data-t="q_fail"></p><a class="btn alt" id="q-wa" target="_blank" rel="noopener" data-t="q_wa"></a></div>
+        <div class="note" id="q-note" role="alert" hidden><p id="q-msg" data-t="q_fail"></p><a class="btn alt" id="q-wa" target="_blank" rel="noopener" data-t="q_wa"></a></div>
         <p class="priv" data-t="q_priv"></p>
       </form>
       <div class="sent" id="q-ok" tabindex="-1" hidden><h3 data-t="q_ok_title"></h3><p data-t="q_ok"></p><button class="back" id="q-again" type="button" data-t="q_again"></button></div>
@@ -249,7 +249,7 @@ footer a{color:var(--gold);text-decoration:none}
 <div class="ck" id="ck" role="dialog" aria-live="polite" hidden><p data-t="ck_text"></p><div><button id="ckyes" data-t="ck_yes"></button><button class="no" id="ckno" data-t="ck_no"></button></div></div>
 <div class="lb" id="lb" role="dialog" aria-modal="true" hidden><button class="x" aria-label="Close">×</button><button class="p" aria-label="Previous">‹</button><img id="lbi" alt=""><div class="c" id="lbc"></div><button class="n" aria-label="Next">›</button></div>
 
-<script src="content.js?v=20261224b"></script>
-<script src="app.js?v=20261224b"></script>
+<script src="content.js?v=20261224c"></script>
+<script src="app.js?v=20261224c"></script>
 </body>
 </html>
